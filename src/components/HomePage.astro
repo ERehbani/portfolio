@@ -41,11 +41,13 @@ const jsonLd = [
       { "@type": "EducationalOrganization", name: "Henry" },
       { "@type": "EducationalOrganization", name: "Coderhouse" },
     ],
-    worksFor: current.map((job) => ({
-      "@type": "Organization",
-      name: job.company,
-      ...(job.link.url ? { url: job.link.url } : {}),
-    })),
+    ...(current.length > 0 && {
+      worksFor: current.map((job) => ({
+        "@type": "Organization",
+        name: job.company,
+        ...(job.link.url ? { url: job.link.url } : {}),
+      })),
+    }),
     sameAs: [
       "https://www.linkedin.com/in/elianrehbani",
       "https://github.com/ERehbani",

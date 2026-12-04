@@ -18,9 +18,9 @@ Experience/Projects, AA contrast in light and dark, and a more realistic, less b
 
 ## Decisions
 
-- COSMEE start date: the ES CV says Aug 2023, the EN CV says Aug 2024. Using Aug 2023 (ES, primary locale). Owner must confirm.
+- COSMEE: Aug 2023 – Aug 2025. Owner confirmed the Aug 2025 end (2026-12-04); start kept from the ES CV. No current job, so the Person JSON-LD omits `worksFor`.
 - "Dazlabs" renamed to "Gravitad" (same role description, CV lists Gravitad Jan 2024 – Jan 2025).
-- E11EVEN dates differ between locales (ES Jan–Mar 2025, EN Apr 2025–Present). Using the ES dates. Owner must confirm.
+- E11EVEN: Jan – Mar 2025 in both locales. Owner confirmed the Mar 2025 end (2026-12-04).
 - Redirect: only visitors whose top-ranked Accept-Language is English go to `/en` (and `/servicios` -> `/services`); everybody else gets Spanish. A `lang` cookie set by the language toggle wins over the header.
 - `engines.node` 20 -> 22.x: Vercel rejects Node 20 since 2026-10-01 and `@astrojs/vercel@8.0.3` only maps 18/20/22.
 
