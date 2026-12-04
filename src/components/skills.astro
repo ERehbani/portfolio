@@ -1,0 +1,39 @@
+---
+import { technologies } from "@/lib/constants";
+import { getDictionary, type Locale } from "@/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDictionary(Astro.props.locale).skills;
+// Two copies so translateX(-50%) loops seamlessly; the copy is hidden from assistive tech.
+const loop = [...technologies, ...technologies];
+---
+
+<section
+  aria-label={t.label}
+  class="bento-card marquee flex h-full items-center overflow-hidden px-0 lg:px-0"
+>
+  <div class="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+  <ul class="marquee-track flex items-center">
+    {
+      loop.map((tech, index) => {
+        const copy = index >= technologies.length;
+        return (
+          <li class="shrink-0 pr-10 lg:pr-14" aria-hidden={copy ? "true" : undefined}>
+            <img
+              src={tech.icon}
+              alt={copy ? "" : tech.name}
+              title={tech.name}
+              width="48"
+              height="48"
+              class="size-10 object-contain brightness-[24.3%] lg:size-12 dark:brightness-100"
+            />
+          </li>
+        );
+      })
+    }
+  </ul>
+  </div>
+</section>

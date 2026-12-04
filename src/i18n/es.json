@@ -1,66 +1,75 @@
 {
-  "head": {
-    "title": "Elian Rehbani | Desarrollador Frontend Next.js",
-    "description": "Portfolio de Elian Rehbani, Desarrollador Frontend con experiencia en React, Next.js, TypeScript y TailwindCSS.",
-    "keywords": "Elian Rehbani, frontend, frontend developer freelance, freelancer, front end it, front-end, upwork, freelancing, freelance job, desarrollador frontend, ReactJS, Next.js, TypeScript, TailwindCSS, desarrollo web, sitios para negocios, diseño web, desarrollador fullstack junior, métricas web, portfolio de desarrollador",
-    "og": {
-      "title": "Elian Rehbani | Desarrollador Frontend Next.js",
-      "description": "Desarrollo de sitios web modernos y escalables para negocios. Explora mis proyectos desarrollados con React, Next.js y herramientas actuales.",
-      "twitter": {
-        "title": "Elian Rehbani | Desarrollador Frontend Next.js",
-        "description": "Desarrollo de sitios web para negocios, incluyendo alojamiento, mantenimiento y análisis mensuales. Visita mi portfolio"
-      }
+  "meta": {
+    "ogLocale": "es_AR",
+    "home": {
+      "title": "Elián Rehbani | Frontend Developer React y Next.js",
+      "description": "Portfolio de Elián Rehbani, Frontend Developer en Mar del Plata, Argentina. Aplicaciones web escalables con React, Next.js y TypeScript, con foco en UI/UX, rendimiento, SEO e integración de APIs."
     },
     "services": {
-      "title": "Servicios de Elián Rehbani | Desarrollador Frontend",
-      "description": "Servicios de Elian Rehbani, Desarrollador Frontend con experiencia en React, Next.js, TypeScript y TailwindCSS.",
-      "keywords": "Elian Rehbani, frontend, frontend developer freelance, freelancer, front end it, front-end, upwork, freelancing, freelance job, desarrollador frontend, ReactJS, Next.js, TypeScript, TailwindCSS, desarrollo web, sitios para negocios, diseño web, desarrollador fullstack junior, métricas web, portfolio de desarrollador",
-      "og": {
-        "title": "Servicios de Elián Rehbani | Desarrollador Frontend",
-        "description": "Desarrollo de sitios web modernos y escalables para negocios. Explora mis proyectos desarrollados con React, Next.js y herramientas actuales.",
-        "twitter": {
-          "title": "Servicios de Elián Rehbani | Desarrollador Frontend",
-          "description": "Desarrollo de sitios web para negocios, incluyendo alojamiento, mantenimiento y análisis mensuales. Visita mi portfolio"
-        }
-      }
+      "title": "Servicios de desarrollo web | Elián Rehbani",
+      "description": "Landing pages, tiendas online, sistemas a medida y mejora de sitios existentes con Next.js, React y TypeScript. Proceso por etapas, avances semanales y diagnóstico inicial gratuito."
     }
   },
   "footer": {
-    "title": "Hecho con",
-    "second_title": "Astro"
+    "madeWith": "Hecho con",
+    "theme": "Cambiar entre modo claro y oscuro",
+    "language": "Ver el sitio en inglés"
   },
   "profile": {
+    "role": "Frontend Developer",
     "openToWork": "Disponible",
     "birthday": "25/11/2003",
+    "birthdayLabel": "Fecha de nacimiento",
+    "location": "Mar del Plata",
+    "country": "Argentina",
     "sendEmail": "Enviar correo",
-    "downloadCV": "Descargar CV"
+    "downloadCV": "Descargar CV",
+    "cvSpanish": "Descargar CV (Español)",
+    "cvEnglish": "Download CV (English)",
+    "social": "Redes profesionales"
   },
   "about": {
     "title": "Sobre mí",
-    "description_1": " con experiencia en la construcción de soluciones web escalables, personalizadas y orientadas al producto. Me especializo en ",
-    "description_2": " He trabajado en proyectos que involucran inteligencia artificial, generación de contenido automático, sistemas de diagnóstico personalizados y la personalización de plataformas eCommerce. Tengo experiencia desarrollando desde MVPs hasta características complejas, siempre priorizando la experiencia del usuario, accesibilidad y rendimiento."
+    "text": "<strong>Frontend Developer</strong> especializado en <strong>React</strong> y <strong>Next.js</strong>. Construyo aplicaciones web escalables con foco en UI/UX, rendimiento, SEO e integración de APIs. Trabajé en productos con inteligencia artificial, sistemas de diagnóstico personalizados e integraciones de eCommerce como Shopify y Klaviyo, desde MVPs hasta funcionalidades complejas. Actualmente curso la Tecnicatura Universitaria en Programación en la UTN Mar del Plata."
   },
   "certifications": {
-    "title": "Certificaciones"
+    "title": "Certificaciones",
+    "previous": "Certificación anterior",
+    "next": "Certificación siguiente",
+    "view": "Ver certificado",
+    "goTo": "Ir a la certificación",
+    "of": "de",
+    "image": "Certificado de"
+  },
+  "skills": {
+    "label": "Tecnologías con las que trabajo"
   },
   "experience": {
     "title": "Experiencia",
     "second_title": "Proyectos",
+    "tabsLabel": "Experiencia laboral y proyectos",
+    "visit": "Visitar el sitio de",
+    "newTab": "se abre en una pestaña nueva",
+    "stack": "Tecnologías utilizadas",
+    "present": "Actualidad",
     "services_title": {
       "title": "Servicios",
       "href": "/servicios"
     },
     "jobs": [
       {
-        "title": "Frontend Developer & Diagnostics Experience Engineer",
-        "company": "COSMEE WORLD",
-        "location": "Remoto - Freelance",
-        "link": {
-          "title": true,
-          "url": "https://cosmeeworld.com/"
-        },
-        "date": "Ene 2023 - Ene 2024",
-        "description": "Diseñé e implementé la interfaz web de diagnóstico cosmético con un enfoque en UX y visualizaciones interactivas. Integré IA para el análisis facial en colaboración con especialistas en visión por computadora. Conecté la app con plataformas externas como Shopify y Klaviyo. Optimicé la lógica del sistema para mejorar la precisión de las recomendaciones. Colaboré con equipos multidisciplinarios y gestioné entregas técnicas en un entorno ágil.",
+        "title": "Frontend Developer & Diagnostics Engineer",
+        "company": "COSMEE",
+        "location": "Remoto · Freelance",
+        "date": "Ago 2023 – Actualidad",
+        "start": "2023-08",
+        "end": "",
+        "link": { "title": true, "url": "https://cosmeeworld.com/" },
+        "highlights": [
+          "Desarrollé la interfaz web de diagnóstico cosmético, con visualizaciones interactivas e IA para análisis facial.",
+          "Integré Shopify y Klaviyo para recomendar productos y automatizar campañas de marketing.",
+          "Optimicé la lógica del diagnóstico para mejorar la precisión de las recomendaciones, en equipos ágiles y multidisciplinarios."
+        ],
         "skills": [
           { "title": "React", "icon": "/svg/react.svg" },
           { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
@@ -74,14 +83,17 @@
       },
       {
         "title": "Frontend Developer",
-        "company": "TICK Corp",
+        "company": "TICK",
         "location": "Remoto",
-        "link": {
-          "title": false,
-          "url": ""
-        },
-        "date": "Oct 2024 - Mar 2025",
-        "description": "Implementé diseños web precisos basados en especificaciones del cliente. Optimicé el rendimiento del sitio web con un enfoque en velocidad y experiencia del usuario. Aplicé estrategias SEO y análisis web. Adapté funcionalidades para cumplir con requisitos específicos. Gestioné hospedaje y dominios, asegurando la estabilidad del sistema.",
+        "date": "Oct 2024 – Mar 2025",
+        "start": "2024-10",
+        "end": "2025-03",
+        "link": { "title": false, "url": "" },
+        "highlights": [
+          "Implementé sitios web responsivos a partir de las especificaciones de cada cliente.",
+          "Optimicé la velocidad de carga, el SEO técnico y la experiencia de usuario.",
+          "Administré hosting y dominios para asegurar la estabilidad de los sitios."
+        ],
         "skills": [
           { "title": "React", "icon": "/svg/react.svg" },
           { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
@@ -94,20 +106,23 @@
       },
       {
         "title": "Frontend Developer",
-        "company": "Dazlabs",
+        "company": "Gravitad",
         "location": "Remoto",
-        "link": {
-          "title": false,
-          "url": ""
-        },
-        "date": "Ene 2023 - Ene 2024",
-        "description": " Diseñé e Implementé interfaces de usuario de alta calidad utilizando ReactJS. Trabajé en proyectos siguiendo las pautas de diseño de Figma. Colaboré estrechamente con los equipos de backend y frontend. Optimicé plantillas de frontend para mejorar el rendimiento y la eficiencia. Apliqué habilidades de resolución de problemas para superar desafíos técnicos.",
+        "date": "Ene 2024 – Ene 2025",
+        "start": "2024-01",
+        "end": "2025-01",
+        "link": { "title": false, "url": "" },
+        "highlights": [
+          "Implementé interfaces en ReactJS a partir de diseños en Figma.",
+          "Mejoré el rendimiento de plantillas reutilizables.",
+          "Coordiné con los equipos de backend y frontend para asegurar la calidad de cada entrega."
+        ],
         "skills": [
           { "title": "React", "icon": "/svg/react.svg" },
           { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
           { "title": "TypeScript", "icon": "/svg/typescript.svg" },
           { "title": "Tailwind CSS", "icon": "/svg/tailwindcss.svg" },
-          { "title": "Shadcn UI", "icon": "/svg/shadcnui.svg" },
+          { "title": "shadcn/ui", "icon": "/svg/shadcnui.svg" },
           { "title": "Git", "icon": "/svg/git.svg" },
           { "title": "MongoDB", "icon": "/svg/mongodb.svg" },
           { "title": "PostgreSQL", "icon": "/svg/postgresql.svg" }
@@ -117,14 +132,15 @@
     "projects": [
       {
         "title": "E11EVEN Luxury Cars",
-        "company": "Proyecto Front end",
+        "company": "Proyecto Frontend",
         "location": "Remoto",
-        "date": "Ene 2025 - Marzo 2025",
-        "link": {
-          "title": true,
-          "url": "https://e11even.com.ar/"
-        },
-        "description": "Plataforma de consecionaria de autos de lujo con catalogo de autos, reservas y contacto.",
+        "date": "Ene 2025 – Mar 2025",
+        "start": "2025-01",
+        "end": "2025-03",
+        "link": { "title": true, "url": "https://e11even.com.ar/" },
+        "highlights": [
+          "Sitio para una concesionaria de autos de lujo con catálogo de vehículos, reservas y contacto."
+        ],
         "skills": [
           { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
           { "title": "Tailwind CSS", "icon": "/svg/tailwindcss.svg" },
@@ -134,15 +150,16 @@
         ]
       },
       {
-        "title": "SOSA VIVANCO - Pozos y emprendimientos",
-        "company": "Proyecto Front end",
+        "title": "Sosa Vivanco · Pozos y emprendimientos",
+        "company": "Proyecto Frontend",
         "location": "Remoto",
-        "date": "Oct 2024 - Ene 2025",
-        "link": {
-          "title": true,
-          "url": "https://www.emprendimientosypozos.com.ar/"
-        },
-        "description": "Plataforma de bienes raíces con catalogo, detalle de propiedades y adaptación del diseño a pedido del cliente",
+        "date": "Oct 2024 – Ene 2025",
+        "start": "2024-10",
+        "end": "2025-01",
+        "link": { "title": true, "url": "https://www.emprendimientosypozos.com.ar/" },
+        "highlights": [
+          "Plataforma inmobiliaria con catálogo, detalle de propiedades y diseño adaptado a pedido del cliente."
+        ],
         "skills": [
           { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
           { "title": "Bootstrap", "icon": "/svg/bootstrap.svg" },
@@ -154,12 +171,13 @@
         "title": "Sistema de turnos",
         "company": "Proyecto Full Stack",
         "location": "Remoto",
-        "link": {
-          "title": false,
-          "url": ""
-        },
-        "date": "Abr 2025 - Presente",
-        "description": "Sistema de turnos implementando un portal de usuario y un portal de vendedor, donde se pueden gestionar turnos y los usuarios pueden comunicarse con los vendedores.",
+        "date": "Abr 2025 – Actualidad",
+        "start": "2025-04",
+        "end": "",
+        "link": { "title": false, "url": "" },
+        "highlights": [
+          "Portal de usuarios y portal de vendedores para reservar y gestionar turnos, con mensajería entre ambos."
+        ],
         "skills": [
           { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
           { "title": "Tailwind CSS", "icon": "/svg/tailwindcss.svg" },
@@ -170,15 +188,16 @@
         ]
       },
       {
-        "title": "Sistema de gestión de consorcio",
+        "title": "Sistema de gestión de consorcios",
         "company": "Proyecto Full Stack",
         "location": "Remoto",
-        "link": {
-          "title": false,
-          "url": ""
-        },
-        "date": "Dic 2024 - Mar 2025",
-        "description": "Sistema para gestionar consorcios, inquilinos y facturación PDF. Incluye flujos para automatizar registros y descargas de documentos.",
+        "date": "Dic 2024 – Mar 2025",
+        "start": "2024-12",
+        "end": "2025-03",
+        "link": { "title": false, "url": "" },
+        "highlights": [
+          "Gestión de consorcios, inquilinos y facturación en PDF, con flujos que automatizan registros y descargas de documentos."
+        ],
         "skills": [
           { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
           { "title": "Tailwind CSS", "icon": "/svg/tailwindcss.svg" },
@@ -188,170 +207,265 @@
         ]
       },
       {
-        "title": "Plataforma de cursos",
+        "title": "Talent Forge · Plataforma de cursos",
         "company": "Proyecto Full Stack",
         "location": "Remoto",
-        "link": {
-          "title": false,
-          "url": ""
-        },
-        "date": "Jun 2023 - Ago 2023",
-        "description": "Plataforma de cursos implementando un portal de usuario y un portal de vendedor, donde se pueden gestionar turnos y los usuarios pueden comunicarse con los vendedores.",
+        "date": "Jun 2023 – Ago 2023",
+        "start": "2023-06",
+        "end": "2023-08",
+        "link": { "title": false, "url": "" },
+        "highlights": [
+          "Plataforma de compra y venta de cursos. Lideré el diseño del frontend: paleta de colores, distribución de componentes y diseño responsive.",
+          "Trabajé con Figma y Git Flow e integré la pasarela de pago de Mercado Pago."
+        ],
         "skills": [
-          { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
+          { "title": "React", "icon": "/svg/react.svg" },
           { "title": "Tailwind CSS", "icon": "/svg/tailwindcss.svg" },
-          { "title": "TypeScript", "icon": "/svg/typescript.svg" },
-          { "title": "Firebase", "icon": "/svg/firebase.svg" },
-          { "title": "Vercel", "icon": "/svg/vercel.svg" }
+          { "title": "Mercado Pago", "icon": "/svg/mercado-pago.svg" },
+          { "title": "Node.js", "icon": "/svg/nodedotjs.svg" },
+          { "title": "MongoDB", "icon": "/svg/mongodb.svg" }
         ]
       }
     ]
   },
   "services": {
     "navbar": {
-      "title": "Servicios de Elián Rehbani | Desarrollador Frontend",
-      "href": "/"
+      "title": "Servicios · Elián Rehbani",
+      "back": "Volver al portfolio",
+      "linkedin": "Perfil de LinkedIn"
     },
-    "content": {
-      "title": "Servicios",
-      "description": "Desarrollo sitios web rápidos, optimizados y diseñados para convertir. Si necesitas una landing page que genere resultados, un e-commerce que venda, o un sistema que automatice tu negocio, puedo ayudarte.",
-      "modal": {
-        "title": "Hablemos de tu proyecto",
-        "description": "Completá estos datos y te contacto en menos de 24 horas con un diagnóstico o una propuesta a medida."
+    "hero": {
+      "eyebrow": "Disponible para nuevos proyectos",
+      "title": "Desarrollo web a medida, de la idea al lanzamiento",
+      "description": "Diseño y desarrollo landing pages, tiendas online y sistemas web con Next.js, React y TypeScript. Sitios rápidos, accesibles y preparados para crecer, con un proceso claro y avances que podés ver cada semana.",
+      "primaryCta": "Pedir diagnóstico gratuito",
+      "secondaryCta": "Ver cómo trabajo",
+      "facts": [
+        "Respuesta en menos de 24 h",
+        "Diagnóstico inicial sin costo",
+        "Avances semanales con link de prueba"
+      ]
+    },
+    "offering": {
+      "eyebrow": "Servicios",
+      "title": "Qué puedo construir para vos",
+      "description": "Cuatro formas de trabajar juntos. Cada una arranca con un diagnóstico y termina con algo publicado y medido.",
+      "labels": {
+        "idealFor": "Ideal para",
+        "includes": "Qué incluye",
+        "stack": "Stack habitual",
+        "timeline": "Plazo estimado"
       },
-      "cardsGrid": {
-        "landingPage": {
-          "title": "Landing Page",
-          "description": "Sitios de una sola página diseñados para convertir, con diseño moderno y performance optimizada",
-          "benefits": [
-            "Tiempo de carga inferior a 1.5s",
-            "Diseño limpio y profesional",
-            "SEO técnico incluido",
-            "Ideal para campañas publicitarias",
-            "Optimizado para dispositivos móviles"
+      "items": [
+        {
+          "id": "landing",
+          "formValue": "Landing",
+          "title": "Landing page",
+          "summary": "Una página enfocada en un solo objetivo: que la persona que llega te contacte, se registre o compre.",
+          "idealFor": "Lanzamientos, campañas de publicidad y profesionales que necesitan presencia rápida y clara.",
+          "includes": [
+            "Estructura y textos pensados para convertir, con un wireframe aprobado antes de diseñar",
+            "Diseño en Figma y desarrollo responsive en Astro o Next.js",
+            "Formulario de contacto con envío de emails",
+            "SEO técnico: metadatos, sitemap, datos estructurados y Open Graph",
+            "Analítica configurada y objetivo de 90+ en Lighthouse mobile"
           ],
-          "cta": "Consultar Landing"
+          "stack": [
+            { "title": "Astro", "icon": "/svg/astro.svg" },
+            { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
+            { "title": "Tailwind CSS", "icon": "/svg/tailwindcss.svg" },
+            { "title": "Vercel", "icon": "/svg/vercel.svg" }
+          ],
+          "timeline": "1 a 2 semanas",
+          "cta": "Consultar por una landing"
         },
-        "ecommerce": {
-          "title": "E-commerce",
-          "description": "Tiendas online rápidas y seguras propias o con Mercado Libre y optimizadas para vender más.",
-          "benefits": [
-            "Integración con pasarelas de pago",
-            "Arquitectura segura y escalable",
-            "Panel de administración simple",
-            "Integración de CMS",
-            "Diseño responsive y profesional"
+        {
+          "id": "ecommerce",
+          "formValue": "E-commerce",
+          "title": "Tienda online",
+          "summary": "Una tienda rápida, con pagos integrados y un panel para que gestiones productos y pedidos sin depender de nadie.",
+          "idealFor": "Marcas que hoy venden por redes o marketplaces y quieren un canal de venta propio.",
+          "includes": [
+            "Catálogo con filtros, búsqueda y fichas de producto optimizadas para SEO",
+            "Checkout con Mercado Pago y emails de confirmación de compra",
+            "Panel de administración para productos, stock y pedidos",
+            "Integraciones con Shopify, Mercado Libre o email marketing como Klaviyo",
+            "Medición de conversiones y eventos de compra"
           ],
+          "stack": [
+            { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
+            { "title": "TypeScript", "icon": "/svg/typescript.svg" },
+            { "title": "Mercado Pago", "icon": "/svg/mercado-pago.svg" },
+            { "title": "Firebase", "icon": "/svg/firebase.svg" }
+          ],
+          "timeline": "4 a 8 semanas",
           "cta": "Quiero mi tienda"
         },
-        "saas": {
-          "title": "Mini SaaS / Sistema a medida",
-          "description": "Software personalizado para automatizar tareas, mejorar operaciones y escalar tu negocio.",
-          "benefits": [
-            "Soluciones hechas a medida",
-            "Automatizaciones inteligentes",
-            "Integraciones con APIs externas",
-            "Opciones con suscripción mensual"
+        {
+          "id": "saas",
+          "formValue": "Mini SaaS",
+          "title": "Sistema a medida",
+          "summary": "Software web para ordenar procesos que hoy se resuelven con planillas, WhatsApp y trabajo manual.",
+          "idealFor": "Negocios con turnos, clientes, facturación o reportes que crecieron más que sus herramientas.",
+          "includes": [
+            "Relevamiento de procesos y definición del MVP: qué entra en la primera versión y qué queda para después",
+            "Login, roles y permisos para tu equipo y tus clientes",
+            "Paneles con la información clave, reportes exportables y generación de PDFs",
+            "Notificaciones por email y automatizaciones con APIs externas o IA",
+            "Entregas por etapas, cada una publicada en un entorno de prueba para que la revises"
           ],
+          "stack": [
+            { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
+            { "title": "NestJS", "icon": "/svg/nestjs.svg" },
+            { "title": "MongoDB", "icon": "/svg/mongodb.svg" },
+            { "title": "OpenAI", "icon": "/svg/openai.svg" }
+          ],
+          "timeline": "6 a 12 semanas para el MVP",
           "cta": "Hablemos de tu sistema"
         },
-        "upgradeMyProject": {
-          "title": "Mejorar mi proyecto",
-          "description": "Optimización, performance, SEO, refactorización, migraciones o mejoras de tu sitio o aplicación existente",
-          "benefits": [
-            "Aumento de velocidad y estabilidad",
+        {
+          "id": "improvement",
+          "formValue": "Mejorar mi proyecto",
+          "title": "Mejorar un proyecto existente",
+          "summary": "Auditoría y mejora de un sitio o aplicación que ya funciona: más rápido, más estable y más fácil de mantener.",
+          "idealFor": "Sitios lentos, con errores, difíciles de modificar o que no aparecen en Google.",
+          "includes": [
+            "Auditoría con Lighthouse y Core Web Vitals, con un informe de mejoras priorizadas",
             "Corrección de bugs y errores críticos",
-            "Refactorización del código y buenas prácticas",
-            "Mejora de diseño y experiencia de usuario",
-            "Migración a Next.js/Astro.js o modernización del stack",
-            "Optimización para conversiones y SEO"
+            "Refactorización a TypeScript y componentes reutilizables",
+            "Migración a Next.js o Astro cuando el stack actual limita el crecimiento",
+            "Mejoras de accesibilidad, SEO técnico y conversión"
           ],
+          "stack": [
+            { "title": "React", "icon": "/svg/react.svg" },
+            { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
+            { "title": "Astro", "icon": "/svg/astro.svg" },
+            { "title": "TypeScript", "icon": "/svg/typescript.svg" }
+          ],
+          "timeline": "Auditoría en 3 a 5 días; mejoras según prioridad",
           "cta": "Mejorar mi proyecto"
         }
-      },
-      "howWeWork": {
-        "title": "Cómo trabajamos",
-        "description": "Un proceso simple y transparente, desde la idea hasta el lanzamiento",
-        "steps": {
-          "step1": {
-            "num": "01",
-            "title": "Diagnóstico gratuito",
-            "description": "Analizo tu web o idea y te comunico puntos de mejora"
-          },
-          "step2": {
-            "num": "02",
-            "title": "Diseño y Prototipo",
-            "description": "Estructura, estilo y UX antes de programar."
-          },
-          "step3": {
-            "num": "03",
-            "title": "Desarrollo",
-            "description": "Construcción completa con performance, SEO y buenas prácticas."
-          },
-          "step4": {
-            "num": "04",
-            "title": "Lanzamiento y soporte",
-            "description": "Publicación con hosting y mantenimiento opcional."
-          }
+      ]
+    },
+    "process": {
+      "eyebrow": "Proceso",
+      "title": "Cómo trabajamos",
+      "description": "Un proceso por etapas, con entregables concretos y avances que podés ver funcionando desde la primera semana.",
+      "deliverable": "Entregable",
+      "steps": [
+        {
+          "title": "Llamada inicial y diagnóstico",
+          "duration": "Días 1 a 3",
+          "description": "Una videollamada de 30 minutos para entender tu negocio, tus objetivos y tus referencias. Si ya tenés un sitio, lo reviso antes de la reunión.",
+          "deliverable": "Diagnóstico escrito con oportunidades de mejora"
+        },
+        {
+          "title": "Propuesta y alcance",
+          "duration": "Semana 1",
+          "description": "Defino qué se construye, en qué orden y con qué tecnologías. Acordamos entregables, plazos y presupuesto antes de empezar.",
+          "deliverable": "Propuesta con alcance, cronograma y presupuesto"
+        },
+        {
+          "title": "Diseño en Figma",
+          "duration": "Semanas 1 a 2",
+          "description": "Primero wireframes, después el diseño final. Lo revisamos juntos y ajustamos antes de escribir código.",
+          "deliverable": "Diseño aprobado para mobile y desktop"
+        },
+        {
+          "title": "Desarrollo por etapas",
+          "duration": "Según el alcance",
+          "description": "Ciclos cortos con avances semanales. Cada cambio se publica en un link de prueba en Vercel para que lo veas funcionando y dejes tu feedback.",
+          "deliverable": "Link de prueba actualizado con cada avance"
+        },
+        {
+          "title": "Pruebas y lanzamiento",
+          "duration": "Última semana",
+          "description": "Pruebas en dispositivos reales, medición de rendimiento y accesibilidad, y configuración de dominio, analítica y Google Search Console.",
+          "deliverable": "Sitio publicado, medido e indexable"
+        },
+        {
+          "title": "Soporte y mejoras",
+          "duration": "Después del lanzamiento",
+          "description": "Un período de soporte para ajustar detalles y, si lo necesitás, mantenimiento mensual con actualizaciones y revisión de métricas.",
+          "deliverable": "Plan de mantenimiento opcional"
         }
+      ]
+    },
+    "stack": {
+      "eyebrow": "Stack",
+      "title": "Stack tecnológico",
+      "description": "Elijo la herramienta según el proyecto, no al revés. Estas son las que uso a diario.",
+      "groups": [
+        {
+          "title": "Frontend",
+          "items": [
+            { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
+            { "title": "React", "icon": "/svg/react.svg" },
+            { "title": "Astro", "icon": "/svg/astro.svg" },
+            { "title": "TypeScript", "icon": "/svg/typescript.svg" },
+            { "title": "Tailwind CSS", "icon": "/svg/tailwindcss.svg" },
+            { "title": "shadcn/ui", "icon": "/svg/shadcnui.svg" }
+          ]
+        },
+        {
+          "title": "Backend y datos",
+          "items": [
+            { "title": "Node.js", "icon": "/svg/nodedotjs.svg" },
+            { "title": "NestJS", "icon": "/svg/nestjs.svg" },
+            { "title": "MongoDB", "icon": "/svg/mongodb.svg" },
+            { "title": "PostgreSQL", "icon": "/svg/postgresql.svg" },
+            { "title": "Prisma", "icon": "/svg/prisma.svg" },
+            { "title": "Firebase", "icon": "/svg/firebase.svg" }
+          ]
+        },
+        {
+          "title": "Integraciones",
+          "items": [
+            { "title": "Mercado Pago", "icon": "/svg/mercado-pago.svg" },
+            { "title": "OpenAI", "icon": "/svg/openai.svg" },
+            { "title": "Shopify", "icon": "" },
+            { "title": "Klaviyo", "icon": "" },
+            { "title": "Resend", "icon": "" }
+          ]
+        },
+        {
+          "title": "Deploy y calidad",
+          "items": [
+            { "title": "Vercel", "icon": "/svg/vercel.svg" },
+            { "title": "Git y GitHub", "icon": "/svg/git.svg" },
+            { "title": "Lighthouse", "icon": "" },
+            { "title": "Search Console", "icon": "" }
+          ]
+        }
+      ]
+    },
+    "launch": {
+      "title": "¿Tenés un proyecto en mente?",
+      "description": "Contame qué necesitás y te respondo en menos de 24 horas con un diagnóstico inicial y los próximos pasos.",
+      "cta": "Pedir diagnóstico gratuito",
+      "footer": "También podés escribirme a"
+    },
+    "contact": {
+      "title": "Hablemos de tu proyecto",
+      "description": "Completá estos datos y te respondo en menos de 24 horas con un diagnóstico o una propuesta a medida.",
+      "name": "Nombre",
+      "email": "Email",
+      "emailHint": "Usá un email real para que pueda responderte.",
+      "project": "Tipo de proyecto",
+      "projectPlaceholder": "Elegí el tipo de proyecto",
+      "options": {
+        "Landing": "Landing page",
+        "E-commerce": "Tienda online",
+        "Mini SaaS": "Sistema a medida",
+        "Mejorar mi proyecto": "Mejorar un proyecto existente",
+        "Otro": "Otro"
       },
-      "techStack": {
-        "title": "Stack tecnológico",
-        "description": "Trabajo con tecnologías modernas que garantizan rendimiento, escalabilidad y mantenibilidad.",
-        "stack": [
-          {
-            "icon": "/svg/nextdotjs.svg",
-            "title": "Next.JS",
-            "description": "Rápido, escalable y optimizado."
-          },
-          {
-            "icon": "/svg/react.svg",
-            "title": "React",
-            "description": "Dinámico y eficiente para UI"
-          },
-          {
-            "icon": "/svg/typescript.svg",
-            "title": "TypeScript",
-            "description": "Calidad del código."
-          },
-          {
-            "icon": "/svg/tailwindcss.svg",
-            "title": "TailwindCSS",
-            "description": "Interfaces rápidas y personalizables."
-          },
-          {
-            "icon": "/svg/nodedotjs.svg",
-            "title": "Node.js",
-            "description": "Servidor con JavaScript."
-          },
-          {
-            "icon": "/svg/nestjs.svg",
-            "title": "NestJS",
-            "description": "Framework backend modular."
-          },
-          {
-            "icon": "/svg/mongodb.svg",
-            "title": "MongoDB",
-            "description": "Base de datos NoSQL flexible."
-          },
-          {
-            "icon": "/svg/firebase.svg",
-            "title": "Firebase",
-            "description": "Herramientas para autenticación, base de datos y hosting."
-          },
-          {
-            "icon":"/svg/vercel.svg",
-            "title":"Vercel",
-            "description":"Despliegue de sitios web."
-          }
-        ]
-      },
-      "launch": {
-        "title": "¿Querés impulsar tu presencia digital?",
-        "description": "Te preparo un diagnóstico gratuito con recomendaciones concretas para tu negocio",
-        "cta1": "Quiero un diagnóstico gratuito",
-        "footer": "También puedes escribirme a "
-      }
+      "message": "Contame tu idea o problema",
+      "submit": "Enviar mensaje",
+      "sending": "Enviando…",
+      "thanks": "¡Gracias por tu mensaje! Te respondo dentro de las próximas 24 horas.",
+      "error": "No se pudo enviar el mensaje. Probá de nuevo o escribime a elianrhbn@gmail.com.",
+      "close": "Cerrar"
     }
   }
 }

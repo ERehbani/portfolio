@@ -1,59 +1,49 @@
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { HomeIcon as HouseIcon, PanelsTopLeftIcon, SquareArrowOutUpRight } from "lucide-react";
+import { BriefcaseBusiness, PanelsTopLeft } from "lucide-react";
 import JobSpace from "./ui/jobSpace";
 import type { ContentExperience } from "@/lib/types";
 import AnimatedStarButton from "./ui/animatedStarButton";
 
-const Experience = ({ content }: { content: ContentExperience }) => {
+const trigger =
+  "gap-1.5 text-ink-muted hover:text-ink data-[state=active]:bg-chip data-[state=active]:text-white";
+// forceMount keeps both panels in the HTML (crawlers and AI readers see the projects too).
+const panel =
+  "styled-scrollbar mt-4 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=inactive]:hidden lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2";
+
+export default function Experience({ content }: { content: ContentExperience }) {
+  const labels = { visit: content.visit, newTab: content.newTab, stack: content.stack };
+
   return (
-    <div className="glass-card flex flex-col text-[#3e3e3e] dark:text-white h-96 lg:h-full rounded-2xl overflow-hidden hover:shadow-md hover:shadow-[#3e3e3e] transition-shadow">
-      <Tabs defaultValue="tab-1" className="flex flex-col h-full">
-        <div className="shrink-0 p-5 lg:px-8 pb-0 flex items-center">
-          <TabsList className="w-fit bg-transparent justify-start items-center z-50">
-            <TabsTrigger value="tab-1" className="flex items-center gap-1.5">
-              <HouseIcon className="opacity-60" size={16} aria-hidden="true" />
+    <section aria-labelledby="experience-title" className="bento-card flex h-full flex-col">
+      <h2 id="experience-title" className="sr-only">
+        {content.tabsLabel}
+      </h2>
+      <Tabs defaultValue="jobs" className="flex h-full min-h-0 flex-col gap-0">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <TabsList aria-label={content.tabsLabel} className="gap-1 bg-transparent p-0">
+            <TabsTrigger value="jobs" className={trigger}>
+              <BriefcaseBusiness size={16} aria-hidden="true" />
               {content.title}
             </TabsTrigger>
-            <TabsTrigger
-              value="tab-2"
-              className="group flex items-center gap-1.5"
-            >
-              <PanelsTopLeftIcon
-                className="opacity-60"
-                size={16}
-                aria-hidden="true"
-              />
+            <TabsTrigger value="projects" className={trigger}>
+              <PanelsTopLeft size={16} aria-hidden="true" />
               {content.second_title}
             </TabsTrigger>
           </TabsList>
-            <div className="hidden sm:block w-fit  bg-[#393939] rounded-sm">
-              <AnimatedStarButton text={content.services_title.title} href={content.services_title.href} />
-            </div>
+          <AnimatedStarButton
+            className="mr-3 max-sm:hidden"
+            text={content.services_title.title}
+            href={content.services_title.href}
+          />
         </div>
 
-        <div className="flex-1 min-h-0 px-3 lg:px-8 pb-5">
-          <TabsContent
-            value="tab-1"
-            className="h-full mt-4 overflow-y-auto styled-scrollbar "
-          >
-            <div className="h-full flex flex-col">
-              <ScrollArea className="flex-1">
-                <JobSpace experience={content.jobs} />
-              </ScrollArea>
-            </div>
-          </TabsContent>
-
-          <TabsContent
-            value="tab-2"
-            className="h-full mt-4 overflow-y-auto styled-scrollbar"
-          >
-            <JobSpace experience={content.projects} />
-          </TabsContent>
-        </div>
+        <TabsContent value="jobs" forceMount className={panel}>
+          <JobSpace entries={content.jobs} labels={labels} linkOn="company" />
+        </TabsContent>
+        <TabsContent value="projects" forceMount className={panel}>
+          <JobSpace entries={content.projects} labels={labels} linkOn="title" />
+        </TabsContent>
       </Tabs>
-    </div>
+    </section>
   );
-};
-
-export default Experience;
+}

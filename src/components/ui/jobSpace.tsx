@@ -1,70 +1,98 @@
-import type { Job } from "@/lib/types";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
-import { SquareArrowOutUpRight } from "lucide-react";
+import type { Entry } from "@/lib/types";
+import { ArrowUpRight } from "lucide-react";
 
+interface Labels {
+  visit: string;
+  newTab: string;
+  stack: string;
+}
 
+interface Props {
+  entries: Entry[];
+  labels: Labels;
+  // Jobs link the company website, projects link the project itself.
+  linkOn: "company" | "title";
+}
 
-
-
-const JobSpace = ({ experience }: { experience: Job[] }) => {
+function ExternalLink({ entry, text, labels }: { entry: Entry; text: string; labels: Labels }) {
   return (
-    <div className="space-y-4 pr-4">
-      {experience.map((exp: Job, index: number) => (
-        <div
-          key={index}
-          className="border border-[#3e3e3e] p-4 lg:p-5 rounded-lg space-y-3"
-        >
-          <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-2">
-            <div className="flex-1">
-             <section className="flex items-center gap-2">
-             <h3 className="font-semibold text-sm lg:text-base leading-tight">
-                {exp.title}
-              </h3>
-              {exp.link.title && (
-                <a href={exp.link.url} target="_blank" rel="noopener noreferrer">
-                  <SquareArrowOutUpRight className="w-4 h-4 text-gray-300" />
-                </a>
-              )}
-             </section>
-              <p className="font-medium text-[#3e3e3e] dark:text-white/90 text-sm">{exp.company}</p>
-            </div>
-            <div className="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-2 text-xs lg:text-sm">
-              <p className="text-[#858585] italic">{exp.location}</p>
-              <p className="text-[#3e3e3e] dark:text-white/80">{exp.date}</p>
-            </div>
-          </div>
-
-          {/* Descripción */}
-          <p className="text-[#858585] text-xs lg:text-sm leading-relaxed">
-            {exp.description}
-          </p>
-
-          {/* Skills */}
-          <div className="flex flex-wrap gap-2 pt-1">
-            {exp.skills.map((skill, skillIndex) => (
-              <div
-                key={skillIndex}
-                className="w-6 h-6 lg:w-7 lg:h-7 rounded-md bg-[#3e3e3e] dark:bg-white/5 p-1 flex items-center justify-center"
-              >
-                <Tooltip>
-                    <TooltipTrigger>
-                    <img
-                  src={skill.icon || "/placeholder.svg"}
-                  alt={skill.title}
-                  className="w-full h-full object-contain"
-                />
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>{skill.title}</p>
-                    </TooltipContent>
-                </Tooltip>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
+    <a
+      href={entry.link.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
+    >
+      {text}
+      <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-ink-muted" />
+      <span className="sr-only">
+        ({labels.visit} {text}, {labels.newTab})
+      </span>
+    </a>
   );
-};
+}
 
-export default JobSpace;
+function Dates({ entry }: { entry: Entry }) {
+  const [from, to] = entry.date.split(" – ");
+  return (
+    <span className="text-ink">
+      <time dateTime={entry.start}>{from}</time> – {entry.end ? <time dateTime={entry.end}>{to}</time> : to}
+    </span>
+  );
+}
+
+export default function JobSpace({ entries, labels, linkOn }: Props) {
+  return (
+    <ol className="space-y-3">
+      {entries.map((entry) => {
+        const linked = entry.link.title && entry.link.url;
+        return (
+          <li key={`${entry.title}-${entry.start}`}>
+            <article className="space-y-3 rounded-lg border border-line p-4 lg:p-5">
+              <header className="flex flex-col gap-1.5 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold leading-snug text-ink lg:text-base">
+                    {linked && linkOn === "title" ? <ExternalLink entry={entry} text={entry.title} labels={labels} /> : entry.title}
+                  </h3>
+                  <p className="text-sm font-medium text-ink">
+                    {linked && linkOn === "company" ? (
+                      <ExternalLink entry={entry} text={entry.company} labels={labels} />
+                    ) : (
+                      entry.company
+                    )}
+                  </p>
+                </div>
+                <p className="flex shrink-0 flex-wrap items-center gap-x-2 text-xs text-ink-muted lg:text-sm">
+                  <span className="italic">{entry.location}</span>
+                  <span aria-hidden="true">·</span>
+                  <Dates entry={entry} />
+                </p>
+              </header>
+
+              <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-ink-muted lg:text-sm">
+                {entry.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+
+              <ul aria-label={labels.stack} className="flex flex-wrap gap-2 pt-1">
+                {entry.skills.map((skill) => (
+                  <li key={skill.title} className="group relative">
+                    <span className="flex size-7 items-center justify-center rounded-md bg-chip p-1 dark:bg-white/5">
+                      <img src={skill.icon} alt={skill.title} width={20} height={20} className="size-full object-contain" />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-chip px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100"
+                    >
+                      {skill.title}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}

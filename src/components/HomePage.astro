@@ -1,0 +1,109 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Profile from "./profile.astro";
+import About from "./about.astro";
+import Certifications from "./certifications";
+import Experience from "./experience";
+import Skills from "./skills.astro";
+import Footer from "./footer.astro";
+import AnimatedStarButton from "./ui/animatedStarButton";
+import { technologies } from "@/lib/constants";
+import { SITE_URL, getDictionary, routes, type Locale } from "@/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const url = new URL(routes.home[locale], SITE_URL).href;
+const current = t.experience.jobs.filter((job) => !job.end);
+
+const jsonLd = [
+  {
+    "@type": "Person",
+    "@id": `${SITE_URL}/#person`,
+    name: "Elián Rehbani",
+    jobTitle: t.profile.role,
+    url: SITE_URL,
+    image: `${SITE_URL}/profile.webp`,
+    description: t.meta.home.description,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Mar del Plata",
+      addressRegion: "Buenos Aires",
+      addressCountry: "AR",
+    },
+    knowsLanguage: ["es", "en"],
+    knowsAbout: technologies.map((tech) => tech.name),
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "Universidad Tecnológica Nacional (UTN)" },
+      { "@type": "EducationalOrganization", name: "Henry" },
+      { "@type": "EducationalOrganization", name: "Coderhouse" },
+    ],
+    worksFor: current.map((job) => ({
+      "@type": "Organization",
+      name: job.company,
+      ...(job.link.url ? { url: job.link.url } : {}),
+    })),
+    sameAs: [
+      "https://www.linkedin.com/in/elianrehbani",
+      "https://github.com/ERehbani",
+      "https://www.upwork.com/freelancers/~01cb5ee7641e3347f8",
+    ],
+  },
+  {
+    "@type": "ProfilePage",
+    "@id": `${url}#page`,
+    url,
+    name: t.meta.home.title,
+    inLanguage: locale,
+    mainEntity: { "@id": `${SITE_URL}/#person` },
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: "Elián Rehbani",
+    inLanguage: ["es", "en"],
+  },
+];
+
+// Grid placement per breakpoint: 1 column on phones, 2 on tablets, 8x6 bento on desktop.
+const cell = "animate-enter min-w-0 lg:min-h-0";
+---
+
+<BaseLayout
+  locale={locale}
+  route="home"
+  title={t.meta.home.title}
+  description={t.meta.home.description}
+  ogLocale={t.meta.ogLocale}
+  jsonLd={jsonLd}
+>
+  <div
+    class="mx-auto flex w-[92%] max-w-[1400px] flex-col gap-3 py-4 lg:h-dvh lg:min-h-[720px] lg:py-5 xl:w-[80%] 2xl:w-[70%]"
+  >
+    <main class="grid gap-3 md:grid-cols-2 lg:min-h-0 lg:flex-1 lg:grid-cols-8 lg:grid-rows-6">
+      <div class:list={[cell, "md:row-span-2 lg:col-span-2 lg:row-span-6"]} style="--i: 0">
+        <Profile locale={locale} />
+      </div>
+      <div class:list={[cell, "lg:col-span-4 lg:row-span-2"]} style="--i: 1">
+        <About locale={locale} />
+      </div>
+      <div class:list={[cell, "lg:col-span-2 lg:row-span-2"]} style="--i: 2">
+        <Certifications client:idle content={t.certifications} />
+      </div>
+      <div class:list={[cell, "glass-card flex justify-center rounded-2xl py-4 sm:hidden"]} style="--i: 3">
+        <AnimatedStarButton text={t.experience.services_title.title} href={t.experience.services_title.href} />
+      </div>
+      <div class:list={[cell, "md:col-span-2 lg:col-span-6 lg:row-span-3"]} style="--i: 3">
+        <Experience client:idle content={t.experience} />
+      </div>
+      <div class:list={[cell, "md:col-span-2 lg:col-span-6"]} style="--i: 4">
+        <Skills locale={locale} />
+      </div>
+    </main>
+    <Footer locale={locale} route="home" class="animate-enter" />
+  </div>
+</BaseLayout>
