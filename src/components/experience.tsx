@@ -8,7 +8,7 @@ const trigger =
   "gap-1.5 text-ink-muted hover:text-ink data-[state=active]:bg-chip data-[state=active]:text-white";
 // forceMount keeps both panels in the HTML (crawlers and AI readers see the projects too).
 const panel =
-  "styled-scrollbar mt-4 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=inactive]:hidden lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2";
+  "styled-scrollbar relative mt-4 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=inactive]:hidden md:min-h-0 md:flex-1 md:overflow-y-auto md:pr-2";
 
 export default function Experience({ content }: { content: ContentExperience }) {
   const labels = { visit: content.visit, newTab: content.newTab, stack: content.stack };

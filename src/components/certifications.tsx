@@ -82,9 +82,9 @@ export default function Certifications({ content }: { content: Copy }) {
                 <button
                   type="button"
                   title={content.view}
-                  className="flex min-h-14 items-center rounded-md px-1 text-base font-medium leading-snug text-ink underline-offset-4 hover:underline lg:text-lg"
+                  className="flex min-h-14 items-center rounded-md px-1 text-base font-medium leading-snug text-ink underline-offset-4 hover:underline 2xl:text-lg"
                 >
-                  <span className="line-clamp-2">{certificate.title}</span>
+                  <span className="line-clamp-3">{certificate.title}</span>
                 </button>
               </DialogTrigger>
               <DialogContent className="max-h-[90vh] max-w-4xl overflow-auto p-0 sm:max-w-4xl">

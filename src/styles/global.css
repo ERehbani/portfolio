@@ -52,6 +52,8 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+/* Short viewports (e.g. 1366x768 laptops) where the one-screen bento must tighten up. */
+@custom-variant short (@media (max-height: 760px));
 
 @theme {
   --font-sans: "SpaceGrotesk", "SpaceGrotesk Fallback", ui-sans-serif, system-ui, sans-serif;
@@ -109,8 +111,11 @@
   --ring: oklch(0.4 0 0);
   --ink: #2b2b2b;
   --ink-muted: #525252;
-  --line: #c9c9c9;
+  --line: #bdbdbd;
   --chip: #3e3e3e;
+  /* Light cards need their own surface so they read against the grey page. */
+  --surface: rgb(255 255 255 / 0.72);
+  --surface-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 32px -20px rgb(0 0 0 / 0.3);
   --grid-line: rgb(62 62 62 / 0.09);
   --glow: rgb(210 210 210);
   color-scheme: light;
@@ -139,6 +144,8 @@
   --ink-muted: #a8a8a8;
   --line: #393939;
   --chip: #3e3e3e;
+  --surface: rgb(255 255 255 / 0.01);
+  --surface-shadow: none;
   --grid-line: rgb(255 255 255 / 0.035);
   --glow: rgb(210 210 210 / 0.15);
   color-scheme: dark;
@@ -158,10 +165,11 @@
 }
 
 @utility glass-card {
-  background: rgb(255 255 255 / 0.01);
+  background: var(--surface);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line);
+  box-shadow: var(--surface-shadow);
 }
 
 /* Every bento card shares the same padding on all sides. */
@@ -235,6 +243,11 @@
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;
+}
+
+/* Keyboard users get a still row, so focusing a logo scrolls it into view. */
+.marquee:has(:focus-visible) .marquee-track {
+  animation: none;
 }
 
 @keyframes twinkle {

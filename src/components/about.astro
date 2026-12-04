@@ -8,11 +8,11 @@ interface Props {
 const t = getDictionary(Astro.props.locale).about;
 ---
 
-<section aria-labelledby="about-title" class="bento-card flex h-full flex-col gap-3">
+<section aria-labelledby="about-title" class="bento-card flex h-full flex-col justify-center gap-3">
   <h2 id="about-title" class="text-2xl font-semibold">{t.title}</h2>
   <!-- Authored copy from the i18n dictionaries (trusted), only <strong> tags. -->
   <p
-    class="styled-scrollbar text-sm leading-relaxed text-ink-muted lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1 [&_strong]:font-semibold [&_strong]:text-ink"
+    class="styled-scrollbar text-sm leading-relaxed text-ink-muted md:min-h-0 md:overflow-y-auto md:pr-1 [&_strong]:font-semibold [&_strong]:text-ink"
     set:html={t.text}
   />
 </section>

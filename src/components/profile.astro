@@ -20,11 +20,11 @@ const socials = [
 ];
 
 const chip =
-  "flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line px-2.5 py-2 text-xs text-ink lg:w-full lg:gap-2 lg:text-sm";
+  "flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line px-2.5 py-2 short:py-1.5 text-xs text-ink lg:w-full lg:gap-2 lg:text-sm";
 ---
 
-<div class="bento-card flex h-full flex-col justify-between gap-5">
-  <section class="flex items-center gap-4 md:flex-col md:gap-4">
+<div class="bento-card styled-scrollbar flex h-full flex-col justify-between gap-5 md:overflow-y-auto short:gap-3">
+  <section class="flex items-center gap-4 lg:flex-col lg:gap-3">
     <div class="shrink-0 rounded-2xl bg-chip p-1.5">
       <img
         src="/profile.webp"
@@ -32,11 +32,11 @@ const chip =
         width="160"
         height="160"
         fetchpriority="high"
-        class="size-28 rounded-xl object-cover sm:size-32 xl:size-40"
+        class="size-28 rounded-xl object-cover sm:size-32 lg:size-[clamp(4.5rem,15dvh,10rem)]"
       />
     </div>
-    <div class="flex min-w-0 flex-col items-start gap-2 md:items-center">
-      <h1 class="text-2xl font-semibold leading-tight text-ink md:text-center">Elián Rehbani</h1>
+    <div class="flex min-w-0 flex-col items-start gap-2 lg:items-center short:gap-1.5">
+      <h1 class="text-2xl font-semibold leading-tight text-ink lg:text-center">Elián Rehbani</h1>
       <p class="text-sm text-ink-muted">{t.role}</p>
       <span class="mt-1 inline-flex items-center gap-2 rounded-full bg-chip px-3.5 py-1.5 text-xs text-white md:text-sm">
         <span class="relative flex size-2" aria-hidden="true">
@@ -61,7 +61,7 @@ const chip =
     </p>
     <a
       href="mailto:elianrhbn@gmail.com"
-      class="col-span-2 flex items-center justify-center gap-2 rounded-md bg-chip px-3 py-3 text-sm text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-[#2b2b2b]"
+      class="col-span-2 flex items-center justify-center gap-2 rounded-md bg-chip px-3 py-3 short:py-2 text-sm text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-[#2b2b2b]"
     >
       <Mail class="size-4 shrink-0" aria-hidden="true" />
       <span class="lg:hidden">{t.sendEmail}</span>
@@ -72,7 +72,7 @@ const chip =
     </div>
   </section>
 
-  <nav aria-label={t.social} class="border-t border-line pt-5">
+  <nav aria-label={t.social} class="border-t border-line pt-5 short:pt-3">
     <ul class="flex items-center justify-around gap-2">
       {
         socials.map((social) => (
