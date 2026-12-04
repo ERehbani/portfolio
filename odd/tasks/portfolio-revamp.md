@@ -21,6 +21,8 @@ Experience/Projects, AA contrast in light and dark, and a more realistic, less b
 - COSMEE: Aug 2023 – Aug 2025. Owner confirmed the Aug 2025 end (2026-12-04); start kept from the ES CV. No current job, so the Person JSON-LD omits `worksFor`.
 - "Dazlabs" renamed to "Gravitad" (same role description, CV lists Gravitad Jan 2024 – Jan 2025).
 - E11EVEN: Jan – Mar 2025 in both locales. Owner confirmed the Mar 2025 end (2026-12-04).
+- useTeam: Full Stack Developer, Jan 2026 – present (owner, 2026-12-04). Highlights and stack come from the owner's "CV useTeam" doc; bullets stay generic (insurtech/legaltech only, no internal project names). Headline role, meta and About switch from Frontend to Full Stack to match.
+- One screen on tablet and desktop (owner's core idea): md and lg use `h-dvh`; only Experience scrolls inside its card. The lg top row is sized by About's content so it never scrolls and never leaves empty space.
 - Redirect: only visitors whose top-ranked Accept-Language is English go to `/en` (and `/servicios` -> `/services`); everybody else gets Spanish. A `lang` cookie set by the language toggle wins over the header.
 - `engines.node` 20 -> 22.x: Vercel rejects Node 20 since 2026-10-01 and `@astrojs/vercel@8.0.3` only maps 18/20/22.
 
@@ -37,6 +39,14 @@ writer (writer trigger: 2+ non-trivial files — page, section components, conta
 - [x] T6 Experience/Projects a11y: articles, lists, `<time>`, labelled links, single scroll region, focus styles.
 - [x] T7 Certifications: direction-aware slide, swipe, keyboard, clickable dots, live region, dialog title.
 - [x] T8 Services: realistic content (process, deliverables, stack per service), editorial layout, SSR contact dialog, scroll reveal.
+
+Round 2 (owner feedback, 2026-12-04). Route: inline (CSS/class changes the parent already had mapped, browser loop in the parent).
+
+- [x] T9 Light-mode contrast: cards get a white surface, darker line and soft shadow in light mode only.
+- [x] T10 No page scroll on tablet and desktop: `md:h-dvh`, content-sized top row, Experience scrolls inside; tighter spacing under 760px tall.
+- [x] T11 About vertically centred.
+- [x] T12 useTeam job (Jan 2026 – present) and Full Stack headline.
+- [x] T13 Technology popovers ("Deploy: Vercel"), on hover and keyboard focus, localized.
 
 ## Checks
 
@@ -55,4 +65,5 @@ writer (writer trigger: 2+ non-trivial files — page, section components, conta
 - T6/T7: carousel next → slide-in-from-right, ArrowLeft → slide-in-from-left, live region "2 de 4: Backend Developer", dot aria-current; projects panel present in SSR HTML (forceMount).
 - T8: services desktop dark+light and 390 light checked, no horizontal overflow; dialog opens from `data-contact="Landing"` with the project preselected and no hash jump. Form submit not exercised (would send a real email). Navbar band fixed so content no longer shows above it.
 - Commits: e07cd23 (T2), f15ee17 (T1, T4–T7), 8b15589 (T8), 9b4ad5f (T3).
+- T9–T13: iframe probe at 768x1024, 820x1180, 1024x768, 1180x820, 1280x720, 1366x768, 1440x900, 1920x1080 in es and en: no page scroll in any of the 16, only Experience scrolls inside. Fixed a page overflow in es at 1024x768 caused by the absolute sr-only "opens in a new tab" text escaping the unpositioned scroll panel (panel is now `relative`). Screenshots: 1920 light, 820 light es, 1366 dark es, 390 light. Hover shows "Deploy: Vercel". `npm test` 14/14; build compiles and prerenders, then the known Windows EPERM in the Vercel adapter hook. `llms.txt` and JSON-LD `worksFor` list useTeam.
 - Follow-ups: `src/pages/api/contact.ts` interpolates user input into the email HTML and logs the body; unused deps (embla, motion, astro-i18n, speed-insights) and old public images (Profile.jpg, Profile1.jpg, notion-face.png, *.png flags) left in place.
