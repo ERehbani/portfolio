@@ -18,7 +18,7 @@ Experience/Projects, AA contrast in light and dark, and a more realistic, less b
 
 ## Decisions
 
-- COSMEE: Aug 2023 – Aug 2025. Owner confirmed the Aug 2025 end (2026-12-04); start kept from the ES CV. No current job, so the Person JSON-LD omits `worksFor`.
+- COSMEE: Aug 2023 – Aug 2025. Owner confirmed the Aug 2025 end (2026-12-04); start kept from the ES CV. The Person JSON-LD `worksFor` lists only jobs without an end date (useTeam since round 2).
 - "Dazlabs" renamed to "Gravitad" (same role description, CV lists Gravitad Jan 2024 – Jan 2025).
 - E11EVEN: Jan – Mar 2025 in both locales. Owner confirmed the Mar 2025 end (2026-12-04).
 - useTeam: Full Stack Developer, Jan 2026 – present (owner, 2026-12-04). Highlights and stack come from the owner's "CV useTeam" doc; bullets stay generic (insurtech/legaltech only, no internal project names). Headline role, meta and About switch from Frontend to Full Stack to match.
@@ -64,6 +64,6 @@ Round 2 (owner feedback, 2026-12-04). Route: inline (CSS/class changes the paren
 - T3: JSON-LD on /en parses (Person, ProfilePage, WebSite; worksFor COSMEE); 1 h1, lang and canonical correct. robots.txt (AI crawlers, /api disallowed), sitemap 4 URLs + hreflang, `/llms.txt` 200 text/plain.
 - T6/T7: carousel next → slide-in-from-right, ArrowLeft → slide-in-from-left, live region "2 de 4: Backend Developer", dot aria-current; projects panel present in SSR HTML (forceMount).
 - T8: services desktop dark+light and 390 light checked, no horizontal overflow; dialog opens from `data-contact="Landing"` with the project preselected and no hash jump. Form submit not exercised (would send a real email). Navbar band fixed so content no longer shows above it.
-- Commits: e07cd23 (T2), f15ee17 (T1, T4–T7), 8b15589 (T8), 9b4ad5f (T3).
+- Commits: e07cd23 (T2), f15ee17 (T1, T4–T7), 8b15589 (T8), 9b4ad5f (T3), df029d3 (COSMEE end), a9ecf9b (T9–T11), 95cc0f2 (T12–T13).
 - T9–T13: iframe probe at 768x1024, 820x1180, 1024x768, 1180x820, 1280x720, 1366x768, 1440x900, 1920x1080 in es and en: no page scroll in any of the 16, only Experience scrolls inside. Fixed a page overflow in es at 1024x768 caused by the absolute sr-only "opens in a new tab" text escaping the unpositioned scroll panel (panel is now `relative`). Screenshots: 1920 light, 820 light es, 1366 dark es, 390 light. Hover shows "Deploy: Vercel". `npm test` 14/14; build compiles and prerenders, then the known Windows EPERM in the Vercel adapter hook. `llms.txt` and JSON-LD `worksFor` list useTeam.
 - Follow-ups: `src/pages/api/contact.ts` interpolates user input into the email HTML and logs the body; unused deps (embla, motion, astro-i18n, speed-insights) and old public images (Profile.jpg, Profile1.jpg, notion-face.png, *.png flags) left in place.
