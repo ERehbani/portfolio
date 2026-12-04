@@ -1,20 +1,30 @@
-import type { MiddlewareHandler } from "astro";
+import { defineMiddleware } from "astro:middleware";
+import { isLocale, preferredLocale } from "@/lib/locale";
 
-export const onRequest: MiddlewareHandler = async ({ request, redirect }, next) => {
-  const url = new URL(request.url);
+// Spanish routes negotiate their language; English URLs are always served as requested.
+const englishCounterpart: Record<string, string> = {
+  "/": "/en",
+  "/servicios": "/services",
+};
 
-  if (url.pathname === "/") {
-    const header = request.headers.get("accept-language") || "";
+const VARY = "Accept-Language, Cookie";
 
-    // Tomamos el primer idioma antes de coma
-    const firstLang = header.split(",")[0].trim().toLowerCase();
-console.log(firstLang)
-    const isSpanish = firstLang.startsWith("es");
+export const onRequest = defineMiddleware(async ({ url, request, cookies }, next) => {
+  const target = englishCounterpart[url.pathname];
+  if (!target) return next();
 
-    if (!isSpanish) {
-      return redirect("/en", 307);
-    }
+  // A language picked with the toggle wins over the browser header.
+  const chosen = cookies.get("lang")?.value;
+  const locale = isLocale(chosen) ? chosen : preferredLocale(request.headers.get("accept-language"));
+
+  if (locale === "en") {
+    return new Response(null, {
+      status: 307,
+      headers: { Location: target + url.search, Vary: VARY },
+    });
   }
 
-  return next();
-};
+  const response = await next();
+  response.headers.append("Vary", VARY);
+  return response;
+});

@@ -6,10 +6,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test src/lib/locale.test.ts"
   },
   "engines": {
-    "node": "20"
+    "node": "22.x"
   },
   "dependencies": {
     "@astrojs/react": "^4.3.0",
