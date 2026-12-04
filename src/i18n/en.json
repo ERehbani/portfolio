@@ -2,8 +2,8 @@
   "meta": {
     "ogLocale": "en_US",
     "home": {
-      "title": "Elián Rehbani | Frontend Developer, React & Next.js",
-      "description": "Portfolio of Elián Rehbani, Frontend Developer based in Mar del Plata, Argentina. Scalable web apps with React, Next.js and TypeScript, focused on UI/UX, performance, SEO and API integrations."
+      "title": "Elián Rehbani | Full Stack Developer, React, Next.js & NestJS",
+      "description": "Portfolio of Elián Rehbani, Full Stack Developer based in Mar del Plata, Argentina. Scalable web apps with React, Next.js, NestJS and TypeScript, focused on UI/UX, performance, SEO and API integrations."
     },
     "services": {
       "title": "Web development services | Elián Rehbani",
@@ -16,7 +16,7 @@
     "language": "Ver el sitio en español"
   },
   "profile": {
-    "role": "Frontend Developer",
+    "role": "Full Stack Developer",
     "openToWork": "Open to work",
     "birthday": "Nov 25, 2003",
     "birthdayLabel": "Date of birth",
@@ -30,7 +30,7 @@
   },
   "about": {
     "title": "About me",
-    "text": "<strong>Frontend Developer</strong> specialized in <strong>React</strong> and <strong>Next.js</strong>. I build scalable web applications with a strong focus on UI/UX, performance, SEO and API integrations. I've worked on AI-powered products, personalized diagnostic systems and eCommerce integrations such as Shopify and Klaviyo, from MVPs to complex features. I'm currently studying for a University Technician degree in Programming at UTN Mar del Plata."
+    "text": "<strong>Full Stack Developer</strong> specialized in <strong>React</strong>, <strong>Next.js</strong> and <strong>NestJS</strong>. I build scalable web applications with a strong focus on UI/UX, performance, SEO and API integrations. I've worked on AI-powered products, personalized diagnostic systems and eCommerce integrations such as Shopify and Klaviyo, from MVPs to complex features. I'm currently studying for a University Technician degree in Programming at UTN Mar del Plata."
   },
   "certifications": {
     "title": "Certifications",
@@ -42,7 +42,22 @@
     "image": "Certificate for"
   },
   "skills": {
-    "label": "Technologies I work with"
+    "label": "Technologies I work with",
+    "categories": {
+      "Next.js": "Web framework",
+      "React": "User interfaces",
+      "TypeScript": "Typed language",
+      "Astro": "Fast websites",
+      "Tailwind CSS": "Styling",
+      "shadcn/ui": "UI components",
+      "Node.js": "Backend",
+      "NestJS": "APIs",
+      "MongoDB": "Database",
+      "Firebase": "Backend as a service",
+      "OpenAI": "Artificial intelligence",
+      "Vercel": "Deploy",
+      "Git": "Version control"
+    }
   },
   "experience": {
     "title": "Experience",
@@ -57,6 +72,31 @@
       "href": "/services"
     },
     "jobs": [
+      {
+        "title": "Full Stack Developer",
+        "company": "useTeam",
+        "location": "Remote",
+        "date": "Jan 2026 – Present",
+        "start": "2026-01",
+        "end": "",
+        "link": { "title": false, "url": "" },
+        "highlights": [
+          "Ship end-to-end features for insurtech and legaltech products: 200+ merged pull requests with code review and 4,500+ automated tests.",
+          "Build REST APIs with NestJS and admin panels with Next.js and React, with server-side authentication, access control and real-time updates over WebSocket.",
+          "Integrate AI services and build voice agents with tool calling wired to the backend API."
+        ],
+        "skills": [
+          { "title": "TypeScript", "icon": "/svg/typescript.svg" },
+          { "title": "Next.js", "icon": "/svg/nextdotjs.svg" },
+          { "title": "React", "icon": "/svg/react.svg" },
+          { "title": "NestJS", "icon": "/svg/nestjs.svg" },
+          { "title": "Node.js", "icon": "/svg/nodedotjs.svg" },
+          { "title": "Prisma", "icon": "/svg/prisma.svg" },
+          { "title": "MongoDB", "icon": "/svg/mongodb.svg" },
+          { "title": "Tailwind CSS", "icon": "/svg/tailwindcss.svg" },
+          { "title": "shadcn/ui", "icon": "/svg/shadcnui.svg" }
+        ]
+      },
       {
         "title": "Frontend Developer & Diagnostics Engineer",
         "company": "COSMEE",

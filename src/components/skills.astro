@@ -7,33 +7,47 @@ interface Props {
 }
 
 const t = getDictionary(Astro.props.locale).skills;
+const categories: Record<string, string> = t.categories;
 // Two copies so translateX(-50%) loops seamlessly; the copy is hidden from assistive tech.
 const loop = [...technologies, ...technologies];
 ---
 
-<section
-  aria-label={t.label}
-  class="bento-card marquee flex h-full items-center overflow-hidden px-0 lg:px-0"
->
-  <div class="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-  <ul class="marquee-track flex items-center">
-    {
-      loop.map((tech, index) => {
-        const copy = index >= technologies.length;
-        return (
-          <li class="shrink-0 pr-10 lg:pr-14" aria-hidden={copy ? "true" : undefined}>
-            <img
-              src={tech.icon}
-              alt={copy ? "" : tech.name}
-              title={tech.name}
-              width="48"
-              height="48"
-              class="size-10 object-contain brightness-[24.3%] lg:size-12 dark:brightness-100"
-            />
-          </li>
-        );
-      })
-    }
-  </ul>
+<section aria-label={t.label} class="bento-card marquee flex h-full items-center px-0 lg:px-0">
+  <!-- The extra vertical padding (cancelled by the negative margin) leaves room for the popovers above the logos. -->
+  <div
+    class="pointer-events-none -my-10 w-full overflow-hidden py-10 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+  >
+    <ul class="marquee-track flex items-center">
+      {
+        loop.map((tech, index) => {
+          const copy = index >= technologies.length;
+          const label = categories[tech.name] ? `${categories[tech.name]}: ${tech.name}` : tech.name;
+          return (
+            <li class="shrink-0 pr-10 lg:pr-14" aria-hidden={copy ? "true" : undefined}>
+              <span
+                tabindex={copy ? undefined : "0"}
+                role={copy ? undefined : "img"}
+                aria-label={copy ? undefined : label}
+                class="group pointer-events-auto relative block rounded-md"
+              >
+                <img
+                  src={tech.icon}
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="size-10 object-contain brightness-[24.3%] lg:size-12 dark:brightness-100"
+                />
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-chip px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-md transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 dark:bg-white dark:text-[#2b2b2b]"
+                >
+                  {label}
+                </span>
+              </span>
+            </li>
+          );
+        })
+      }
+    </ul>
   </div>
 </section>
