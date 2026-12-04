@@ -1,0 +1,54 @@
+---
+import { Check } from "@lucide/astro";
+import { getDictionary, type Locale } from "@/i18n";
+import CtaLink from "./ctaLink.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDictionary(Astro.props.locale).services.hero;
+---
+
+<section aria-labelledby="hero-title" class="pt-16 pb-12 md:pt-24 md:pb-20">
+  <p
+    class="animate-enter inline-flex items-center gap-2 rounded-full bg-chip px-3.5 py-1.5 text-xs text-white md:text-sm"
+    style="--i: 1"
+  >
+    <span class="relative flex size-2" aria-hidden="true">
+      <span class="absolute inline-flex size-full rounded-full bg-green-500 opacity-75 motion-safe:animate-ping"></span>
+      <span class="relative inline-flex size-2 rounded-full bg-green-500"></span>
+    </span>
+    {t.eyebrow}
+  </p>
+  <h1
+    id="hero-title"
+    class="animate-enter mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl"
+    style="--i: 2"
+  >
+    {t.title}
+  </h1>
+  <p
+    class="animate-enter mt-6 max-w-2xl text-pretty text-base leading-relaxed text-ink-muted md:text-lg"
+    style="--i: 3"
+  >
+    {t.description}
+  </p>
+  <div class="animate-enter mt-8 flex flex-col gap-3 sm:flex-row" style="--i: 4">
+    <CtaLink>{t.primaryCta}</CtaLink>
+    <CtaLink href="#process" variant="outline">{t.secondaryCta}</CtaLink>
+  </div>
+  <ul
+    class="animate-enter mt-10 flex flex-col gap-3 text-sm text-ink-muted sm:flex-row sm:flex-wrap sm:gap-x-8"
+    style="--i: 5"
+  >
+    {
+      t.facts.map((fact) => (
+        <li class="flex items-center gap-2">
+          <Check class="size-4 shrink-0 text-ink" aria-hidden="true" />
+          {fact}
+        </li>
+      ))
+    }
+  </ul>
+</section>

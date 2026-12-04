@@ -1,0 +1,74 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "./footer.astro";
+import ContactDialog from "./react/contactDialog";
+import Hero from "./services/hero.astro";
+import Launch from "./services/launch.astro";
+import Navbar from "./services/navbar.astro";
+import Offering from "./services/offering.astro";
+import Process from "./services/process.astro";
+import Stack from "./services/stack.astro";
+import { SITE_URL, getDictionary, routes, type Locale } from "@/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const url = new URL(routes.services[locale], SITE_URL).href;
+const homeUrl = new URL(routes.home[locale], SITE_URL).href;
+const serviceName = { es: "Elián Rehbani — Desarrollo web", en: "Elián Rehbani — Web development" }[locale];
+
+const jsonLd = [
+  {
+    "@type": "ProfessionalService",
+    "@id": `${url}#service`,
+    name: serviceName,
+    url,
+    image: `${SITE_URL}/profile.webp`,
+    description: t.meta.services.description,
+    provider: { "@id": `${SITE_URL}/#person` },
+    areaServed: ["Worldwide", { "@type": "Country", name: "AR" }],
+    availableLanguage: ["es", "en"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: t.services.offering.title,
+      itemListElement: t.services.offering.items.map((item) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: item.title, description: item.summary },
+      })),
+    },
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Elián Rehbani", item: homeUrl },
+      { "@type": "ListItem", position: 2, name: t.services.offering.eyebrow, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  route="services"
+  title={t.meta.services.title}
+  description={t.meta.services.description}
+  ogLocale={t.meta.ogLocale}
+  jsonLd={jsonLd}
+>
+  <div class="relative mx-auto w-[92%] max-w-5xl">
+    <Navbar locale={locale} />
+    <main>
+      <Hero locale={locale} />
+      <Offering locale={locale} />
+      <Process locale={locale} />
+      <Stack locale={locale} />
+      <Launch locale={locale} />
+    </main>
+    <Footer locale={locale} route="services" class="border-t border-line py-6" />
+  </div>
+  <ContactDialog client:idle copy={t.services.contact} />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  /** Path under /public; empty renders a text-only chip. */
+  icon: string;
+}
+
+const { title, icon } = Astro.props;
+---
+
+<li class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm text-ink">
+  {
+    icon && (
+      <img
+        src={icon}
+        alt=""
+        width="20"
+        height="20"
+        loading="lazy"
+        class="size-5 object-contain brightness-[24.3%] dark:brightness-100"
+      />
+    )
+  }
+  {title}
+</li>

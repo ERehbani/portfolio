@@ -1,0 +1,69 @@
+---
+import { Check, Clock } from "@lucide/astro";
+import { getDictionary, type Locale } from "@/i18n";
+import CtaLink from "./ctaLink.astro";
+import SectionHeader from "./sectionHeader.astro";
+import TechChip from "./techChip.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDictionary(Astro.props.locale).services.offering;
+const label = "text-xs font-medium uppercase tracking-[0.18em] text-ink-muted";
+---
+
+<section id="services" aria-labelledby="offering-title" class="scroll-mt-24 py-16 md:py-24">
+  <SectionHeader id="offering-title" eyebrow={t.eyebrow} title={t.title} description={t.description} />
+  <!-- Editorial rows split by hairlines instead of a grid of cards. -->
+  <ol class="mt-10 md:mt-14">
+    {
+      t.items.map((item, index) => (
+        <li data-reveal class="grid gap-8 border-t border-line py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-12 md:py-12">
+          <div class="flex flex-col items-start gap-4">
+            <span aria-hidden="true" class="text-5xl font-semibold tabular-nums text-ink-muted md:text-6xl">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3 class="text-2xl font-semibold leading-tight text-ink md:text-3xl">{item.title}</h3>
+            <p class="text-pretty text-ink-muted">{item.summary}</p>
+            <p class="inline-flex max-w-full items-start gap-2 rounded-xl border border-line p-2.5 text-sm">
+              <Clock class="mt-0.5 size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+              <span>
+                <span class="text-ink-muted">{t.labels.timeline}:</span>{" "}
+                <span class="font-medium text-ink">{item.timeline}</span>
+              </span>
+            </p>
+            <CtaLink contact={item.formValue} variant="outline" class="mt-2">
+              {item.cta}
+            </CtaLink>
+          </div>
+          <div class="flex flex-col gap-8">
+            <div class="flex flex-col gap-3">
+              <h4 class={label}>{t.labels.idealFor}</h4>
+              <p class="text-pretty text-ink">{item.idealFor}</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <h4 class={label}>{t.labels.includes}</h4>
+              <ul class="flex flex-col gap-3">
+                {item.includes.map((entry) => (
+                  <li class="flex items-start gap-3 text-pretty text-ink-muted">
+                    <Check class="mt-1 size-4 shrink-0 text-ink" aria-hidden="true" />
+                    <span>{entry}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="flex flex-col gap-3">
+              <h4 class={label}>{t.labels.stack}</h4>
+              <ul class="flex flex-wrap gap-2">
+                {item.stack.map((tech) => (
+                  <TechChip title={tech.title} icon={tech.icon} />
+                ))}
+              </ul>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

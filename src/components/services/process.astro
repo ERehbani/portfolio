@@ -1,0 +1,56 @@
+---
+import { getDictionary, type Locale } from "@/i18n";
+import SectionHeader from "./sectionHeader.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDictionary(Astro.props.locale).services.process;
+---
+
+<section
+  id="process"
+  aria-labelledby="process-title"
+  class="scroll-mt-24 border-t border-line py-16 md:py-24 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16"
+>
+  <SectionHeader
+    id="process-title"
+    eyebrow={t.eyebrow}
+    title={t.title}
+    description={t.description}
+    class="lg:sticky lg:top-28 lg:self-start"
+  />
+  <!-- Each step draws the rail segment down to the next node, so the line is continuous. -->
+  <ol class="mt-10 md:mt-14 lg:mt-0">
+    {
+      t.steps.map((step, index) => (
+        <li data-reveal class="group relative pb-12 pl-14 last:pb-0 md:pl-20">
+          <span
+            aria-hidden="true"
+            class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-full border border-line bg-background text-sm font-semibold tabular-nums text-ink"
+          >
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span
+            aria-hidden="true"
+            class="absolute top-10 bottom-0 left-5 w-px -translate-x-1/2 bg-line group-last:hidden"
+          />
+          <div class="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 class="text-xl font-semibold leading-tight text-ink md:text-2xl">{step.title}</h3>
+            <span class="rounded-full border border-line px-2.5 py-1 text-xs text-ink-muted">
+              {step.duration}
+            </span>
+          </div>
+          <p class="mt-2 max-w-2xl text-pretty text-ink-muted">{step.description}</p>
+          <p class="mt-4 max-w-2xl text-sm text-ink">
+            <span class="mr-2 text-xs font-medium uppercase tracking-[0.18em] text-ink-muted">
+              {t.deliverable}
+            </span>
+            {step.deliverable}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

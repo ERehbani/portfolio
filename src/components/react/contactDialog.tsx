@@ -1,234 +1,164 @@
-'use client'
-
-import { useState, useEffect } from 'react'
-import { Check } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { useEffect, useId, useState, type FormEvent } from "react";
+import { Check, LoaderCircle, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { Textarea } from '@/components/ui/textarea'
-import { DialogTrigger } from '@radix-ui/react-dialog'
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+import type { Dictionary } from "@/i18n";
 
+type Copy = Dictionary["services"]["contact"];
+type Status = "idle" | "sending" | "sent" | "error";
 
-
-const ContactDialog = ({ label }: { label: string }) => {
-  const [isOpen, setIsOpen] = useState(false)
-  const [selectedService, setSelectedService] = useState('')
-  const [isSubmitted, setIsSubmitted] = useState(false)
-
-  const setValue = () => {
-    if (label === "Consultar Landing" || label === "Consult Landing") {
-      return "Landing"
-    } else if (label === "Quiero mi tienda" || label === "I want my store") {
-      return "E-commerce"
-    } else if (label === "Hablemos de tu sistema" || label === "Talk about your system") {
-      return "Mini SaaS"
-    } else if (label === "Mejorar mi proyecto" || label === "Improve my project") {
-      return "Mejorar mi proyecto"
-    } else if (label === "Otro" || label === "Other") {
-      return "Otro"
-    }
-  }
+// One island for the whole page: every `<a data-contact="...">` opens it through a delegated listener.
+export default function ContactDialog({ copy }: { copy: Copy }) {
+  const [open, setOpen] = useState(false);
+  const [project, setProject] = useState("");
+  const [projectInvalid, setProjectInvalid] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const id = useId();
 
   useEffect(() => {
-    const handleOpenDialog = (e: Event) => {
-      const target = e.target as HTMLElement
+    const onClick = (event: MouseEvent) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLElement>("[data-contact]");
+      if (!trigger) return;
+      event.preventDefault();
+      setProject(trigger.dataset.contact ?? "");
+      setProjectInvalid(false);
+      setStatus("idle");
+      setOpen(true);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
-      const button = target.closest('[data-open-dialog]')
-      if (button) {
-        const service = button.getAttribute('data-service') || ''
-        setSelectedService(service)
-        setIsSubmitted(false)
-        setIsOpen(true)
-      }
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    // The Radix select is not a native control, so its "required" rule is checked here.
+    if (!project) {
+      setProjectInvalid(true);
+      document.getElementById(`${id}-project`)?.focus();
+      return;
     }
-
-    document.addEventListener('click', handleOpenDialog)
-    return () => document.removeEventListener('click', handleOpenDialog)
-  }, [])
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
-
+    const data = new FormData(event.currentTarget);
+    setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          project,
+          message: data.get("message"),
+        }),
       });
-
-      if (!res.ok) {
-        throw new Error("Error al enviar el mensaje");
-      }
-
-      setIsSubmitted(true);
-
-    } catch (err) {
-      console.error(err);
-      alert("Hubo un error al enviar el mensaje.");
+      setStatus(response.ok ? "sent" : "error");
+    } catch {
+      setStatus("error");
     }
   };
 
-
-  const translateModal = () => {
-    const url = window.location.pathname;
-    if (url === "/services") {
-      return {
-        title: "Let's talk about your project",
-        description: "Fill out these details and I'll contact you within 24 hours with a diagnosis or a custom proposal.",
-        labels: {
-          name: "Name",
-          email: {
-            label: "Email",
-            aclaration: "Please enter a real email so I can contact you."
-          },
-          select: {
-            placeholder: "Select a project type",
-            landing: "Landing",
-            e_commerce: "E-commerce",
-            mini_saaS: "Mini SaaS",
-            mejorar_mi_proyecto: "Upgrade my project",
-            otro: "Other"
-          },
-          project: "Project",
-          message: {
-            label: "Message",
-            placeholder: "Describe your idea or problem"
-          }
-        },
-        submit: "Send message",
-        thanks: "Thank you for your message. I'll get back to you within 24 hours."
-      }
-    } else {
-      return {
-        title: "Hablemos de tu proyecto",
-        description: "Llená estos datos y te contactaré en 24 horas con un diagnóstico o una propuesta personalizada.",
-        labels: {
-          name: "Nombre",
-          email: {
-            label: "Email",
-            aclaration: "Por favor, ingrese un email real para poder comunicarme contigo."
-          },
-          select: {
-            placeholder: "Selecciona el tipo de proyecto",
-            landing: "Landing",
-            e_commerce: "E-commerce",
-            mini_saaS: "Mini SaaS",
-            mejorar_mi_proyecto: "Mejorar mi proyecto",
-            otro: "Otro"
-          },
-          project: "Tipo de proyecto",
-          message: {
-            label: "Contame tu idea o problema",
-            placeholder: "Contame tu idea o problema"
-          }
-        },
-        submit: "Enviar mensaje",
-        thanks: "Gracias por tu mensaje. Te voy a responder dentro de las próximas 24 horas."
-      }
-    }
-
-  }
-
-  const { title, description, labels, submit, thanks } = translateModal()
+  const message = { idle: "", sending: copy.sending, sent: copy.thanks, error: copy.error }[status];
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger className='w-full max-w-sm mx-auto rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors'>{label}</DialogTrigger>
-      <DialogContent className="sm:max-w-[500px] max-md:max-h-[80vh]">
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent showCloseButton={false} className="max-h-[90dvh] overflow-y-auto">
+        <DialogClose className="absolute top-4 right-4 rounded-md p-1.5 text-foreground opacity-70 transition-opacity hover:opacity-100">
+          <X className="size-4" aria-hidden="true" />
+          <span className="sr-only">{copy.close}</span>
+        </DialogClose>
         <DialogHeader>
-          <DialogTitle className="text-2xl">{title}</DialogTitle>
-          <DialogDescription className="text-base">
-            {description}
-          </DialogDescription>
+          <DialogTitle className="pr-8 text-2xl">{copy.title}</DialogTitle>
+          <DialogDescription>{copy.description}</DialogDescription>
         </DialogHeader>
 
-        {isSubmitted ? (
-          <div className="py-8 text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary">
-              <Check className="h-6 w-6 text-primary-foreground" />
+        {status !== "sent" && (
+          <form onSubmit={onSubmit} className="grid gap-5">
+            <div className="grid gap-2">
+              <Label htmlFor={`${id}-name`}>{copy.name}</Label>
+              <Input id={`${id}-name`} name="name" autoComplete="name" required className="h-11" />
             </div>
-            <p className="text-lg font-medium text-foreground">
-              {thanks}
-            </p>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="name">{labels.name}</Label>
+            <div className="grid gap-2">
+              <Label htmlFor={`${id}-email`}>{copy.email}</Label>
               <Input
-                id="name"
-                name="name"
-                placeholder={labels.name}
-                required
-                className="h-11"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="email">{labels.email.label}</Label>
-              <Input
-                id="email"
+                id={`${id}-email`}
                 name="email"
                 type="email"
-                placeholder={labels.email.label}
+                autoComplete="email"
+                aria-describedby={`${id}-email-hint`}
                 required
                 className="h-11"
               />
-              <p className="text-xs text-muted-foreground italic">{labels.email.aclaration}</p>
+              <p id={`${id}-email-hint`} className="text-xs text-muted-foreground">
+                {copy.emailHint}
+              </p>
             </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="project">{labels.project}</Label>
-              <Select name="project" defaultValue={setValue()} required>
-                <SelectTrigger className="h-11">
-                  <SelectValue placeholder={labels.select.placeholder} />
+            <div className="grid gap-2">
+              <Label htmlFor={`${id}-project`}>{copy.project}</Label>
+              <Select
+                name="project"
+                value={project}
+                onValueChange={(value) => {
+                  setProject(value);
+                  setProjectInvalid(false);
+                }}
+              >
+                <SelectTrigger
+                  id={`${id}-project`}
+                  aria-required="true"
+                  aria-invalid={projectInvalid || undefined}
+                  className="h-11 w-full"
+                >
+                  <SelectValue placeholder={copy.projectPlaceholder} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Landing">{labels.select.landing}</SelectItem>
-                  <SelectItem value="E-commerce">{labels.select.e_commerce}</SelectItem>
-                  <SelectItem value="Mini SaaS">{labels.select.mini_saaS}</SelectItem>
-                  <SelectItem value="Mejorar mi proyecto">{labels.select.mejorar_mi_proyecto}</SelectItem>
-                  <SelectItem value="Otro">{labels.select.otro}</SelectItem>
+                  {Object.entries(copy.options).map(([value, label]) => (
+                    <SelectItem key={value} value={value}>
+                      {label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="message">{labels.message.label}</Label>
-              <Textarea
-                id="message"
-                name="message"
-                placeholder={labels.message.placeholder}
-                rows={5}
-                required
-                className="resize-none"
-              />
+            <div className="grid gap-2">
+              <Label htmlFor={`${id}-message`}>{copy.message}</Label>
+              <Textarea id={`${id}-message`} name="message" required rows={4} className="max-h-48 min-h-28 resize-none" />
             </div>
-
-            <Button type="submit" className="w-full" size="lg">
-              {submit}
+            <Button type="submit" disabled={status === "sending"} className="h-11 w-full">
+              {status === "sending" && <LoaderCircle className="animate-spin" aria-hidden="true" />}
+              {copy.submit}
             </Button>
           </form>
         )}
+
+        {/* Persistent live region: collapses visually (but stays announced) while empty. */}
+        <p
+          role="status"
+          aria-live="polite"
+          className={cn(
+            "text-sm empty:sr-only",
+            status === "error" && "text-red-700 dark:text-red-400",
+            status === "sent" && "flex flex-col items-center gap-4 py-6 text-center text-lg font-medium",
+          )}
+        >
+          {status === "sent" && (
+            <span className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <Check className="size-6" aria-hidden="true" />
+            </span>
+          )}
+          {message || null}
+        </p>
       </DialogContent>
     </Dialog>
-  )
+  );
 }
-export default ContactDialog

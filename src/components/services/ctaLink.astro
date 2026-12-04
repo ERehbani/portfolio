@@ -1,0 +1,32 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+interface Props {
+  href?: string;
+  /** Project type (an `options` key of the contact form) to preselect; empty means none. */
+  contact?: string;
+  variant?: "solid" | "outline";
+  class?: string;
+}
+
+const { href = "#contact", contact = "", variant = "solid", class: className } = Astro.props;
+
+const variants = {
+  solid: "bg-chip text-white hover:opacity-90 dark:bg-white dark:text-[#2b2b2b]",
+  outline: "border border-line text-ink hover:bg-chip hover:text-white",
+};
+---
+
+<!-- Without JavaScript the #contact anchor still lands on the launch section. -->
+<a
+  href={href}
+  data-contact={href === "#contact" ? contact : undefined}
+  class:list={[
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-colors md:text-base",
+    variants[variant],
+    className,
+  ]}
+>
+  <slot />
+  <ArrowRight class="size-4 shrink-0" aria-hidden="true" />
+</a>
